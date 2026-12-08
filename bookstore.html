@@ -1,0 +1,394 @@
+ <!DOCTYPE html>
+<html>
+<head>
+<title>Book Haven - Online Book Store</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff8f5;
+    color: #38243d;
+}
+
+/* Header */
+header {
+    background: #38203e;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 27px;
+    color: #f5c879;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #f5c879;
+}
+
+.search input {
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    outline: none;
+}
+
+/* Hero Section */
+.hero {
+    margin: 20px;
+    padding: 65px 30px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #f8dfe5, #e6d5ec);
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 42px;
+    color: #51285d;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+
+.hero button {
+    background: #612b70;
+    color: white;
+    padding: 13px 30px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+/* Categories */
+.categories {
+    text-align: center;
+    padding: 20px;
+}
+
+.categories button {
+    padding: 12px 22px;
+    margin: 8px;
+    border: none;
+    border-radius: 20px;
+    background: #ead9ef;
+    color: #51285d;
+    cursor: pointer;
+}
+
+/* Main Section */
+.main {
+    display: flex;
+    gap: 20px;
+    padding: 25px;
+    align-items: flex-start;
+}
+
+.products {
+    flex: 3;
+}
+
+.products h2 {
+    margin-bottom: 20px;
+}
+
+.book-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.book {
+    background: white;
+    text-align: center;
+    padding: 18px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #e1d4e2;
+    transition: 0.3s;
+}
+
+.book:hover {
+    transform: translateY(-7px);
+}
+
+.book img {
+    width: 125px;
+    height: 165px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.book h3 {
+    margin: 12px 0;
+}
+
+.book p {
+    color: #8a5795;
+    margin: 8px;
+}
+
+.price {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.book button {
+    width: 100%;
+    padding: 11px;
+    background: #612b70;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.book button:hover {
+    background: #a05ca9;
+}
+
+/* Cart */
+.cart {
+    flex: 1;
+    min-width: 220px;
+    background: #f0e1f2;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.cart h2 {
+    margin-bottom: 20px;
+}
+
+.cart li {
+    list-style: none;
+    padding: 10px;
+    border-bottom: 1px solid #d4bfd8;
+}
+
+.cart h3 {
+    margin: 20px 0;
+}
+
+.cart button {
+    background: #612b70;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Footer */
+footer {
+    background: #38203e;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+@media(max-width:700px) {
+    .main {
+        flex-direction: column;
+    }
+
+    .cart {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<header>
+    <div class="logo">📚 Book Haven</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#books">Books</a>
+        <a href="#categories">Categories</a>
+        <a href="#cart">Cart 🛒</a>
+    </nav>
+
+    <div class="search">
+        <input type="text" id="search"
+        placeholder="Search books..." onkeyup="searchBooks()">
+    </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+    <h1>Welcome to Book Haven ♡</h1>
+    <p>Discover Your Next Favourite Book!</p>
+    <button onclick="location.href='#books'">
+        Shop Now →
+    </button>
+</section>
+
+<!-- Categories -->
+<section class="categories" id="categories">
+    <h2>Explore Categories</h2>
+    <br>
+    <button onclick="filterBooks('All')">All Books</button>
+    <button onclick="filterBooks('Programming')">Programming</button>
+    <button onclick="filterBooks('Fiction')">Fiction</button>
+    <button onclick="filterBooks('Self Help')">Self Help</button>
+</section>
+
+<!-- Books and Cart -->
+<div class="main">
+
+<section class="products" id="books">
+    <h2>✨ Our Top Books</h2>
+
+    <div class="book-list">
+
+        <div class="book" data-category="Self Help">
+            <img src="https://covers.openlibrary.org/b/title/Atomic%20Habits-M.jpg">
+            <h3>Atomic Habits</h3>
+            <p>Self Help</p>
+            <p class="price">₹250</p>
+            <button onclick="addCart('Atomic Habits',250)">
+                Add to Cart
+            </button>
+        </div>
+
+        <div class="book" data-category="Fiction">
+            <img src="https://covers.openlibrary.org/b/title/The%20Alchemist-M.jpg">
+            <h3>The Alchemist</h3>
+            <p>Fiction</p>
+            <p class="price">₹200</p>
+            <button onclick="addCart('The Alchemist',200)">
+                Add to Cart
+            </button>
+        </div>
+
+        <div class="book" data-category="Programming">
+            <img src="https://covers.openlibrary.org/b/title/Python%20Programming-M.jpg">
+            <h3>Python Programming</h3>
+            <p>Programming</p>
+            <p class="price">₹350</p>
+            <button onclick="addCart('Python Programming',350)">
+                Add to Cart
+            </button>
+        </div>
+
+        <div class="book" data-category="Self Help">
+            <img src="https://covers.openlibrary.org/b/title/Rich%20Dad%20Poor%20Dad-M.jpg">
+            <h3>Rich Dad Poor Dad</h3>
+            <p>Self Help</p>
+            <p class="price">₹300</p>
+            <button onclick="addCart('Rich Dad Poor Dad',300)">
+                Add to Cart
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<!-- Shopping Cart -->
+<aside class="cart" id="cart">
+    <h2>🛒 My Cart</h2>
+    <ul id="cartItems">
+        <li>Your cart is empty!</li>
+    </ul>
+
+    <h3>Total: ₹<span id="total">0</span></h3>
+
+    <button onclick="clearCart()">Clear Cart</button>
+</aside>
+
+</div>
+
+<!-- Footer -->
+<footer>
+    <h2>📚 Book Haven</h2>
+    <p>Read • Learn • Grow</p>
+    <br>
+    <p>© 2026 Book Haven. All Rights Reserved.</p>
+</footer>
+
+<script>
+let total = 0;
+let items = [];
+
+function addCart(name, price) {
+    items.push({name, price});
+    total += price;
+    displayCart();
+}
+
+function displayCart() {
+    let cart = document.getElementById("cartItems");
+    cart.innerHTML = "";
+
+    items.forEach(item => {
+        let li = document.createElement("li");
+        li.innerText = item.name + " - ₹" + item.price;
+        cart.appendChild(li);
+    });
+
+    document.getElementById("total").innerText = total;
+}
+
+function clearCart() {
+    items = [];
+    total = 0;
+    document.getElementById("cartItems").innerHTML =
+        "<li>Your cart is empty!</li>";
+    document.getElementById("total").innerText = 0;
+}
+
+function searchBooks() {
+    let value = document.getElementById("search").value.toLowerCase();
+    let books = document.querySelectorAll(".book");
+
+    books.forEach(book => {
+        book.style.display =
+            book.innerText.toLowerCase().includes(value)
+            ? "block" : "none";
+    });
+}
+
+function filterBooks(category) {
+    let books = document.querySelectorAll(".book");
+
+    books.forEach(book => {
+        book.style.display =
+            category === "All" ||
+            book.dataset.category === category
+            ? "block" : "none";
+    });
+}
+</script>
+
+</body>
+</html>
